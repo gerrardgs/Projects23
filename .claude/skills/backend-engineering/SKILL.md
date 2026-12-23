@@ -30,6 +30,8 @@ For every endpoint, handler, consumer or job:
 - [ ] **Observability**: structured logs with a request ID, metrics (rate, errors, duration), and trace propagation (OpenTelemetry).
 - [ ] **Tests**: unit tests for rules; integration tests against a real database (for example Testcontainers); contract tests for consumers.
 
+Guides for this layer: [authentication](references/authentication.md) (sessions, JWT, OAuth, passkeys), [HTTP caching](references/http-caching.md), [realtime and concurrency](references/realtime-and-concurrency.md) (channels, event loop, races), [text, time and numbers](references/text-time-and-numbers.md).
+
 ## 3. Data and persistence
 
 - Model the domain explicitly: constraints in the database (primary keys, foreign keys, `NOT NULL`, `UNIQUE`, `CHECK`), not only in application code.
@@ -37,7 +39,7 @@ For every endpoint, handler, consumer or job:
 - Avoid N+1 queries: batch-load or join; watch ORM lazy loading.
 - Paginate every list endpoint, preferring cursor (keyset) pagination for large or changing data.
 - Schema changes are migrations in version control, backward compatible, applied with expand and contract ([deploy-and-release](../deploy-and-release/SKILL.md) section 4).
-- Choose the store by access pattern, not fashion; see [references/data-stores.md](references/data-stores.md).
+- Choose the store by access pattern, not fashion; see [references/data-stores.md](references/data-stores.md). Then read the reference for the one you use: [PostgreSQL](references/postgresql.md), [SQL queries](references/sql-queries.md), [Redis and Valkey](references/redis.md), [Elasticsearch and OpenSearch](references/search-engines.md).
 
 ## 4. Asynchronous work
 
@@ -48,6 +50,7 @@ For every endpoint, handler, consumer or job:
 
 ## 5. Performance and scale
 
+- Pick data structures by the operation you repeat and the largest input you expect: [algorithms and complexity](references/algorithms-and-complexity.md).
 - Measure first: load-test with realistic data ([quality-assurance](../quality-assurance/SKILL.md)), profile ([systematic-debugging](../systematic-debugging/SKILL.md)).
 - Cache only with a clear invalidation rule and a time-to-live; never cache per-user data under a shared key.
 - Use connection pools sized to the database's limits; stream large responses instead of buffering them.

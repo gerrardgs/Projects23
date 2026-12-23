@@ -27,7 +27,7 @@ For any feature that touches authentication, money, personal data, file handling
 
 | Area | Minimum |
 | :--- | :--- |
-| Authentication | Maintained library or identity provider; Argon2id, scrypt or bcrypt for passwords; rate limiting and lockout on login; MFA available for privileged accounts |
+| Authentication | Maintained library or identity provider; Argon2id, scrypt or bcrypt for passwords; rate limiting and lockout on login; MFA available for privileged accounts. Choosing between sessions, tokens, OAuth and passkeys: [authentication](../backend-engineering/references/authentication.md) |
 | Sessions and tokens | Short-lived access tokens; revocable refresh tokens; cookies `Secure; HttpOnly; SameSite=Lax` (or `Strict`); rotate the session ID on login |
 | Authorization | Central, deny-by-default checks on every request and object; tests for "user A cannot read user B's data" |
 | Input | Schema validation with size limits at every boundary; parameterized queries; no shell string building |

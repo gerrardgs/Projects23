@@ -24,6 +24,8 @@ Retrieval is covered in [rag-systems](../rag-systems/SKILL.md), autonomous tool-
 - Give the model only the context it needs; more context costs money and can reduce accuracy ("lost in the middle").
 - Ask for structured output with a JSON Schema or the provider's structured-output or tool-calling feature, then **validate** the result in code (for example Pydantic, Zod, `jsonschema`) and handle validation failures with a bounded retry or a fallback.
 
+Techniques, examples and what to try when a prompt fails: [prompting](references/prompting.md).
+
 ## 3. Evaluation (the core engineering discipline for LLM features)
 
 - Build an automated evaluation suite from the example set: exact-match or programmatic checks wherever possible (schema validity, extracted fields, classification labels), reference-based metrics where useful, and model-graded checks only with a rubric that is itself validated against human judgements.
@@ -48,7 +50,7 @@ Check each risk from the [OWASP list](https://genai.owasp.org/llm-top-10/):
 | LLM09 Misinformation | Ground answers in sources, show citations, state uncertainty, keep a human in the loop for consequential outputs |
 | LLM10 Unbounded Consumption | Rate limits, token and cost budgets per user and per request, timeouts, maximum output length |
 
-Red-team regularly with tools such as `garak` or PyRIT, and with manual adversarial testing.
+Red-team regularly with tools such as `garak` or PyRIT, and with manual adversarial testing, only on systems you are authorised to test. Method, test areas and fixes: [AI red teaming](references/ai-red-teaming.md).
 
 ## 5. Reliability, cost and latency
 

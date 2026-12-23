@@ -30,6 +30,8 @@ Facts checked on 2026-10-15. Tooling by task: [references/tooling.md](references
 - Security groups and firewall rules allow only the required ports and sources; Kubernetes `NetworkPolicy` restricts pod-to-pod traffic.
 - Restrict egress for sensitive workloads; block access to cloud metadata endpoints from untrusted workloads (SSRF).
 
+Code or caching at the network edge has its own limits and consistency rules: [edge platforms and Cloudflare](references/edge-and-cloudflare.md).
+
 ## 4. Kubernetes workloads
 
 Supported Kubernetes versions on 2026-10-15: 1.35, 1.36 and 1.37 (the project maintains the three most recent minor releases; [kubernetes.io/releases](https://kubernetes.io/releases/)). For every workload:

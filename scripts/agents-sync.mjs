@@ -352,6 +352,31 @@ async function validateIndex(ruleFiles, skillNames) {
   for (const message of problems) fail(message.startsWith(SKILLS_INDEX) ? indexFile : agentsFile, message);
 }
 
+/** README phrases that state how many skills or rules exist; each number must match the files. */
+const COUNT_CLAIMS = [
+  { pattern: /badge\/Skills-(\d+)%20/g, kind: "skills" },
+  { pattern: /badge\/Rules-(\d+)%20/g, kind: "rules" },
+  { pattern: /(\d+) modular skills/g, kind: "skills" },
+  { pattern: /(\d+) on-demand step-by-step guides/g, kind: "skills" },
+  { pattern: /(\d+) normative rules/g, kind: "rules" },
+];
+
+/** Pure check that the counts stated in the README match the real numbers. Returns error messages. */
+export function countProblems(readmeText, counts) {
+  return COUNT_CLAIMS.flatMap(({ pattern, kind }) =>
+    [...readmeText.matchAll(pattern)]
+      .filter((match) => Number(match[1]) !== counts[kind])
+      .map((match) => `states "${match[0]}" but there are ${counts[kind]} ${kind}`),
+  );
+}
+
+async function validateReadmeCounts(ruleFiles, skillNames) {
+  const readmeFile = path.join(ROOT, "README.md");
+  if (!existsSync(readmeFile)) return;
+  const counts = { skills: skillNames.length, rules: ruleFiles.length };
+  for (const message of countProblems(await readFile(readmeFile, "utf8"), counts)) fail(readmeFile, message);
+}
+
 /** Claude Code reads CLAUDE.md instead of AGENTS.md, so CLAUDE.md should import AGENTS.md and the always-on rules. */
 async function validateClaudeImports(alwaysOnFiles) {
   const claudeFile = path.join(ROOT, "CLAUDE.md");
@@ -450,6 +475,7 @@ async function main() {
   const rules = await validateRules();
   await validateAlwaysOnBudget(rules);
   await validateIndex(rules.ruleFiles, skillNames);
+  await validateReadmeCounts(rules.ruleFiles, skillNames);
   await validateClaudeImports(rules.alwaysOnFiles);
   await validateLinks(process.argv.includes("--all-markdown"));
   await validateLegacyFiles();

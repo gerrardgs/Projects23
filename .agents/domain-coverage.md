@@ -13,7 +13,7 @@ No written specification can contain every fact of every field. Any language, fr
 | Frontend developer | [web-frontend-engineering](skills/web-frontend-engineering/SKILL.md) | [quality-assurance](skills/quality-assurance/SKILL.md) (accessibility, cross-browser) |
 | Mobile developer | [mobile-engineering](skills/mobile-engineering/SKILL.md) | [security-hardening](skills/security-hardening/SKILL.md) (MASVS) |
 | Data engineer, big data | [data-engineering](skills/data-engineering/SKILL.md) | [cloud-infrastructure](skills/cloud-infrastructure/SKILL.md), [backend-engineering](skills/backend-engineering/SKILL.md) (data stores) |
-| Data analyst, BI | [data-analysis](skills/data-analysis/SKILL.md) | [data-engineering](skills/data-engineering/SKILL.md) (metric sources) |
+| Data analyst, BI | [data-analysis](skills/data-analysis/SKILL.md) and its [BI and DAX](skills/data-analysis/references/bi-and-dax.md) reference | [data-engineering](skills/data-engineering/SKILL.md) (metric sources) |
 | Data scientist | [data-analysis](skills/data-analysis/SKILL.md), [machine-learning](skills/machine-learning/SKILL.md) | [ml-inference-serving](skills/ml-inference-serving/SKILL.md) |
 | ML / deep learning engineer, MLOps | [machine-learning](skills/machine-learning/SKILL.md), [ml-inference-serving](skills/ml-inference-serving/SKILL.md) | [ci-cd-pipeline](skills/ci-cd-pipeline/SKILL.md), [cloud-infrastructure](skills/cloud-infrastructure/SKILL.md) |
 | LLM / generative AI engineer | [llm-applications](skills/llm-applications/SKILL.md) | [rag-systems](skills/rag-systems/SKILL.md), [ai-agent-systems](skills/ai-agent-systems/SKILL.md), [ml-inference-serving](skills/ml-inference-serving/SKILL.md) |
@@ -28,9 +28,13 @@ No written specification can contain every fact of every field. Any language, fr
 | QA engineer, SDET | [quality-assurance](skills/quality-assurance/SKILL.md), [test-engineering](skills/test-engineering/SKILL.md) | [web-frontend-engineering](skills/web-frontend-engineering/SKILL.md), [mobile-engineering](skills/mobile-engineering/SKILL.md) |
 | Integration engineer, middleware or connector developer | [api-integration](skills/api-integration/SKILL.md) and its [sector standards](skills/api-integration/references/sector-standards.md) | [backend-engineering](skills/backend-engineering/SKILL.md), [security-hardening](skills/security-hardening/SKILL.md) |
 | System administrator, IT operations, help desk, network and identity engineer | [it-operations](skills/it-operations/SKILL.md) | [cloud-infrastructure](skills/cloud-infrastructure/SKILL.md), [security-hardening](skills/security-hardening/SKILL.md) |
-| Database administrator | [backend-engineering data stores](skills/backend-engineering/references/data-stores.md) | [cloud-infrastructure](skills/cloud-infrastructure/SKILL.md) (backup and DR), [deploy-and-release](skills/deploy-and-release/SKILL.md) (migrations) |
+| Database administrator | [backend-engineering data stores](skills/backend-engineering/references/data-stores.md), [PostgreSQL](skills/backend-engineering/references/postgresql.md), [Redis](skills/backend-engineering/references/redis.md), [search engines](skills/backend-engineering/references/search-engines.md) | [cloud-infrastructure](skills/cloud-infrastructure/SKILL.md) (backup and DR), [deploy-and-release](skills/deploy-and-release/SKILL.md) (migrations) |
 | Product owner, business analyst, technical writer | [feature-specification](skills/feature-specification/SKILL.md), [technical-documentation](skills/technical-documentation/SKILL.md) | [data-analysis](skills/data-analysis/SKILL.md) |
+| AI red teamer | [AI red teaming](skills/llm-applications/references/ai-red-teaming.md) | [security-hardening](skills/security-hardening/SKILL.md), [ai-agent-systems](skills/ai-agent-systems/SKILL.md) |
+| Engineering manager, product manager, developer relations | [product and people roles](skills/feature-specification/references/product-and-people-roles.md) | [feature-specification](skills/feature-specification/SKILL.md), [technical-documentation](skills/technical-documentation/SKILL.md) |
 | Tech lead, reviewer | [rigorous-code-audit](skills/rigorous-code-audit/SKILL.md) | Rule [08](rules/08-git-workflow.md), [change-existing-code](skills/change-existing-code/SKILL.md) |
+
+To learn a role or technology rather than deliver a task, use the [learning paths](../docs/LEARNING-PATHS.md).
 
 ## 2. Industry sectors
 

@@ -22,7 +22,7 @@ For every dataset you produce, write down: owner, grain (what one row means), pr
 - **Schema evolution**: additive changes are safe; renames, type changes and drops are breaking and need versioning and consumer coordination. Use formats and table formats that record schema (Parquet, Avro, Protobuf; Apache Iceberg, Delta Lake, Apache Hudi).
 - **Partition and cluster** by how data is filtered (usually event date), avoiding many small files and high-cardinality partitions.
 - **Late and duplicate data**: define watermarks and deduplication keys explicitly, especially in streams.
-- **Separate layers**: raw (immutable, as received), cleaned and conformed, then business-level marts. Never let consumers read the raw layer for reporting.
+- **Separate layers**: raw (immutable, as received), cleaned and conformed, then business-level marts. Never let consumers read the raw layer for reporting. Shape the marts with [dimensional modelling](references/dimensional-modelling.md): grain, facts, dimensions and history.
 
 ## 3. Streaming specifics
 

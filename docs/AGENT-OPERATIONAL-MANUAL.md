@@ -55,6 +55,7 @@ Which rules and skills to use for each kind of task, for AI agents and for the p
 | Identity, SSO, endpoints, network, email, backup, help desk | [it-operations](../.agents/skills/it-operations/SKILL.md) | [security-hardening](../.agents/skills/security-hardening/SKILL.md) |
 | Use, choose or upgrade any tool, framework, platform or SaaS | [technology-adoption](../.agents/skills/technology-adoption/SKILL.md) | its [technology catalog](../.agents/skills/technology-adoption/references/technology-catalog.md) |
 | A domain not listed here | [domain coverage](../.agents/domain-coverage.md) section 4 | The lifecycle skill for the phase |
+| Learning a role or technology, or teaching it | [learning paths](LEARNING-PATHS.md) | [technology-adoption](../.agents/skills/technology-adoption/SKILL.md) |
 | An engineering concept, principle or pattern (SOLID, CAP, SLOs, TDD, ...) | [engineering concepts](../.agents/engineering-concepts.md) | The skill it points to |
 
 ## 2. Execution loop for any scenario

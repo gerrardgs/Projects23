@@ -28,6 +28,7 @@ Every skill in this specification, with when to use it. Tools that support Agent
 | Anti-slop | [anti-slop](skills/anti-slop/SKILL.md) | Keeping generic AI patterns out of comments, docs, UI copy and interfaces; no fabricated content; controls that work |
 | Clean text | [clean-user-facing-text](skills/clean-user-facing-text/SKILL.md) | Local zero-dependency Unicode hygiene and stylometric rewrite pass for reader-facing prose while preserving voice and facts |
 | Provenance | [remove-ai-marks](skills/remove-ai-marks/SKILL.md) | Multi-vendor AI mark removal: invisible Unicode (Layer A), rewrite (Layer B), and C2PA/EXIF/container metadata across files |
+| Learn | [learning-coach](skills/learning-coach/SKILL.md) | Study plans, short courses, graded SQL exercises, project ideas, hint-based review, career and interview prep |
 | Any tool | [technology-adoption](skills/technology-adoption/SKILL.md) | Any language, framework, library, platform or SaaS, especially one no other skill covers |
 
 ## Domain skills (load together with the lifecycle skill for the phase)

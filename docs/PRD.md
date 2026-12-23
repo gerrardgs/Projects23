@@ -42,7 +42,7 @@ AI coding agents produce plausible but wrong output: invented APIs, packages and
 ## Success metrics
 
 - CI: every job in `validate.yml`, `codeql.yml` and `freshness.yml` green on `main`; baseline on 2026-10-23: all local equivalents pass.
-- Coverage: 30 skills and 9 rules, each listed in `AGENTS.md`; target: every new practice lands in an existing skill or a justified new one, never as an unindexed file.
+- Coverage: 39 skills, listed in `.agents/SKILLS.md`, and 13 rules, listed in `AGENTS.md` (2026-12-23); target: every new practice lands in an existing skill or a justified new one, never as an unindexed file.
 - Freshness: no pin older than its newest eligible release for more than one day after the cooldown, as reported by `freshness.yml`.
 
 ## Release plan

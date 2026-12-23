@@ -40,6 +40,7 @@ Production and shared systems are read-only for an agent unless the user explici
 - Secure DNS and DHCP: restrict zone transfers, protect registrar accounts with MFA, consider DNSSEC for public zones, and log queries for investigations.
 - Wi-Fi: WPA3 where supported, enterprise authentication for staff, isolated guest network.
 - Document firewall rules with owner and purpose; review and remove stale rules.
+- Finding the failing layer, address planning, DNS, connection and TLS facts: [networking fundamentals](references/networking-fundamentals.md).
 
 ## 5. Certificates and email
 

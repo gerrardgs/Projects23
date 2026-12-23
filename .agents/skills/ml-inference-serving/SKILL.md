@@ -40,6 +40,7 @@ Prefer the simplest option that meets the latency, throughput and cost targets, 
 - **Model optimization**: half precision or quantization (INT8, 4-bit for LLMs), smaller or distilled models, compilation or graph optimization, and caching of repeated requests. Re-evaluate quality after every optimization.
 - **Warm-up**: load models and run warm-up requests before marking an instance ready; cold starts belong in the readiness probe, not in user requests.
 - **Autoscaling** on a signal that reflects load (queue depth, concurrent requests, GPU utilization), with a minimum warm capacity for latency-sensitive services.
+- **Self-hosted LLMs**: measure prefill and decode separately and treat the KV cache as the budget: [LLM inference optimisation](references/llm-inference-optimisation.md).
 
 ## 4. Correctness in production
 

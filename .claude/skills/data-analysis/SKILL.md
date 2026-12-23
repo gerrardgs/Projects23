@@ -43,6 +43,8 @@ An analysis is only useful if its numbers are right, its method fits the questio
 - Start bar-chart axes at zero; label axes with units; avoid dual axes and 3D effects; use colour-blind-safe palettes.
 - Lead with the answer, then the evidence, then caveats and data limitations.
 
+For recurring reports and dashboards, including Power BI models and DAX measures, follow [BI and DAX](references/bi-and-dax.md).
+
 ## 6. Reproducibility
 
 - Analysis in version-controlled code: SQL files, scripts or notebooks (strip notebook outputs before committing with `nbstripout`, or use plain-text notebooks such as marimo).

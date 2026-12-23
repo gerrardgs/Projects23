@@ -15,6 +15,8 @@ Choose by access pattern, consistency need and operational capacity. A relationa
 | Work queues | RabbitMQ, cloud queues (SQS, Pub/Sub, Service Bus), Redis-based queues, Celery (Python) | At-least-once delivery: consumers must be idempotent |
 | Object and file storage | S3-compatible object storage | Never public by default; signed URLs for client access |
 
+In depth: [PostgreSQL in production](postgresql.md), [writing correct SQL](sql-queries.md), [Redis and Valkey](redis.md), [Elasticsearch and OpenSearch](search-engines.md).
+
 ## Relational essentials
 
 - **Isolation levels**: know your database's default (PostgreSQL defaults to Read Committed). Use `SERIALIZABLE` or explicit locks (`SELECT ... FOR UPDATE`) for check-then-act logic, and retry serialization failures.

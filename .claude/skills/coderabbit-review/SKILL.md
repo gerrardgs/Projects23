@@ -10,7 +10,7 @@ metadata:
 
 [CodeRabbit](https://www.coderabbit.ai/) reviews code with AI in three places: pull requests (GitHub App), the terminal (CLI) and editors. It is a second reviewer, not a judge. Every finding is checked against the code before anything changes, and a run that did not finish is never reported as clean.
 
-Adapted from [coderabbitai/skills](https://github.com/coderabbitai/skills) (MIT, v1.2.0, commit `8eef103`) and [coderabbitai/antigravity-plugin](https://github.com/coderabbitai/antigravity-plugin) (MIT, v0.1.0, commit `83e4be0`), read on 2026-10-29. Product facts come from [docs.coderabbit.ai](https://docs.coderabbit.ai/cli) on the same date. Check them again with `coderabbit --help` for the installed version.
+Adapted from [coderabbitai/skills](https://github.com/coderabbitai/skills) (MIT, v1.2.0, commit `8eef103`) and `coderabbitai/antigravity-plugin` (repository no longer reachable on 2026-12-23) (MIT, v0.1.0, commit `83e4be0`), read on 2026-10-29. Product facts come from [docs.coderabbit.ai](https://docs.coderabbit.ai/cli) on the same date. Check them again with `coderabbit --help` for the installed version.
 
 ## 1. When to use it
 

@@ -1,7 +1,7 @@
 // Run with: node --test "scripts/*.test.mjs"
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { indexProblems, parseFrontmatter, ruleProblems, skillProblems } from "./agents-sync.mjs";
+import { countProblems, indexProblems, parseFrontmatter, ruleProblems, skillProblems } from "./agents-sync.mjs";
 
 test("parses scalars, quoted values and folded block scalars", () => {
   const { data, body } = parseFrontmatter(
@@ -96,4 +96,14 @@ test("indexProblems: skills may be linked from AGENTS.md or from a complete skil
     "AGENTS.md does not link rule .agents/rules/01-core.md; add it to the rules index",
     'AGENTS.md does not link skill "beta"; add it to the skills index',
   ]);
+});
+
+test("countProblems: README counts must match the real number of skills and rules", () => {
+  const readme = "badge/Skills-2%20Verified badge/Rules-1%20Core: 2 modular skills, 1 normative rules, 23 Skills";
+  assert.deepEqual(countProblems(readme, { skills: 2, rules: 1 }), []);
+  assert.deepEqual(countProblems(readme, { skills: 3, rules: 1 }), [
+    'states "badge/Skills-2%20" but there are 3 skills',
+    'states "2 modular skills" but there are 3 skills',
+  ]);
+  assert.deepEqual(countProblems("no counts here", { skills: 3, rules: 1 }), []);
 });

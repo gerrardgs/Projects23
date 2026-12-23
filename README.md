@@ -3,8 +3,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Format: Agent Skills](https://img.shields.io/badge/Format-Agent%20Skills-blue.svg)](https://agentskills.io/specification)
 [![Validate](https://github.com/gerrardgs/Projects23/actions/workflows/validate.yml/badge.svg)](https://github.com/gerrardgs/Projects23/actions/workflows/validate.yml)
-[![Skills: 30](https://img.shields.io/badge/Skills-30%20Verified-success.svg)](.agents/skills/)
-[![Rules: 9](https://img.shields.io/badge/Rules-9%20Core-blueviolet.svg)](.agents/rules/)
+[![Skills: 39](https://img.shields.io/badge/Skills-39%20Verified-success.svg)](.agents/skills/)
+[![Rules: 13](https://img.shields.io/badge/Rules-13%20Core-blueviolet.svg)](.agents/rules/)
 
 A universal, production-ready AI agent coding framework and standard (formerly named UCNA-Spec, the Universal Clean Native Agent Specification) designed to make AI coding models work with the discipline of senior staff software engineers. It reduces erratic, bloated code and hallucinated APIs by enforcing standard-library-first design, strict verification protocols, and clean architectural boundaries across the entire software development lifecycle and 15 technical domains, and gives agents a verified procedure and a live lookup tool for adopting any other technology.
 
@@ -24,7 +24,7 @@ Most AI coding assistants struggle with long-term code quality: they invent non-
 4. **Existing Code Is Preserved**: Agents never delete, overwrite, rewrite or disable existing code on their own. They stop, propose the change with its reason, dependants, alternatives and undo path, and wait for the user's decision ([AGENTS.md](AGENTS.md) non-negotiable 9, [rule 09](.agents/rules/09-clean-execution.md) section 2).
 5. **Think Before Changing**: Before new code, a bug fix or a change, agents state their assumptions, present competing readings, name what is unclear and push back when a simpler or safer path exists; every changed line traces to the request, and tasks become checkable goals ("a test reproduces the bug, then passes"). When evidence contradicts them, they correct their reasoning instead of stacking patches ([rule 01](.agents/rules/01-core-principles.md) section 8, adapted from the [Karpathy-inspired guidelines](https://github.com/multica-ai/andrej-karpathy-skills)).
 6. **Plan First, Validate Objectively**: Agents present an implementation plan (goal, measurable success criteria, steps with checks, risks and undo, pre-mortem blind spots, failure hypotheses, sources) and act only after the user approves it; facts a decision rests on are cross-checked against two independent pieces of evidence, and success is judged by tools and tests ([AGENTS.md](AGENTS.md) non-negotiable 12, [rule 09](.agents/rules/09-clean-execution.md) section 1, [rule 03](.agents/rules/03-verification.md) section 6).
-7. **Complete Lifecycle and Domain Mastery**: 32 modular skills that guide agents through every phase of software development, from specification and architecture to chaos engineering, and across complex domains like ML, distributed systems, and real-time AI. An [engineering concepts index](.agents/engineering-concepts.md) maps all 18 SWEBOK V4.0a knowledge areas and the named concepts engineers use daily to the rules and skills that apply them.
+7. **Complete Lifecycle and Domain Mastery**: 39 modular skills that guide agents through every phase of software development, from specification and architecture to chaos engineering, and across complex domains like ML, distributed systems, and real-time AI. An [engineering concepts index](.agents/engineering-concepts.md) maps all 18 SWEBOK V4.0a knowledge areas and the named concepts engineers use daily to the rules and skills that apply them.
 
 ---
 
@@ -42,8 +42,8 @@ Projects 23 Architecture
        v (links to)                                      v (links to)
   +-----------------------------------+             +-----------------------------------+
   | Rules (.agents/rules/)            |             | Skills (.agents/skills/)          |
-  | 13 normative rules:               |             | 38 on-demand step-by-step guides: |
-  | - 5 Always-On (core, clean code,  |             | - 23 Software Lifecycle Skills    |
+  | 13 normative rules:               |             | 39 on-demand step-by-step guides: |
+  | - 5 Always-On (core, clean code,  |             | - 24 Software Lifecycle Skills    |
   |   verification, security, clean   |             |                                   |
   |   execution)                      |             | - 15 Mission-Critical Domains     |
   | - 8 On-Demand (dependencies,      |             |                                   |
@@ -66,7 +66,7 @@ Projects 23 Architecture
 | :--- | :--- | :--- | :--- |
 | **Core** | [`AGENTS.md`](AGENTS.md) | Always | Priorities, non-negotiables, workflow, rules index and a pointer to the skills index ([`.agents/SKILLS.md`](.agents/SKILLS.md)), operating conditions, definition of done (about 124 lines) |
 | **Rules** | [`.agents/rules/`](.agents/rules/) | Always (5) or when relevant (8) | Principles, clean code, verification, security, clean execution, dependencies, error handling, testing, Git workflow, text hygiene and provenance, agentic delivery and AI review, reverse engineering, secret scanning |
-| **Skills** | [`.agents/skills/`](.agents/skills/) | When task matches | 38 step-by-step procedures (23 lifecycle, 15 domain) with verified templates and references |
+| **Skills** | [`.agents/skills/`](.agents/skills/) | When task matches | 39 step-by-step procedures (24 lifecycle, 15 domain) with verified templates and references |
 | **Adapters** | `CLAUDE.md`, `GEMINI.md`, `.gemini/settings.json`, `.github/copilot-instructions.md`, `.aider.conf.yml` | Per tool | Standard loaders connecting each tool to the single core |
 | **Mirror** | `.claude/skills/` | Generated | Automated copy of skills for Claude Code and Cline; kept in sync via script |
 | **Tooling** | [`scripts/`](scripts/) | You, agents or CI | Installer, mirror sync and validator, and `tech-lookup.mjs` (live versions, licences, deprecations, end-of-life dates and security scores from 12 registries and data sources) |
@@ -76,7 +76,7 @@ Projects 23 Architecture
 
 ## Skills Catalog
 
-### 1. Software Lifecycle Skills (23 Skills)
+### 1. Software Lifecycle Skills (24 Skills)
 
 Procedures covering software from inception to production operation:
 
@@ -90,7 +90,7 @@ Procedures covering software from inception to production operation:
 | **Test** | [test-engineering](.agents/skills/test-engineering/SKILL.md) | Test pyramid, determinism, property-based testing, fuzz testing, mutation testing, and language-specific tooling; agreed seams, vertical slices, no tautological or implementation-coupled tests |
 | **Debug** | [systematic-debugging](.agents/skills/systematic-debugging/SKILL.md) | Root cause isolation, `git bisect` recipes, profilers, memory leak detection, and production incident response; a red-capable, deterministic, fast feedback loop before any hypothesis, three to five ranked falsifiable hypotheses, tagged debug logs |
 | **Review** | [rigorous-code-audit](.agents/skills/rigorous-code-audit/SKILL.md) | Toolchain verification, OWASP Top 10:2025 checklist, security findings that must prove the boundary crossed and the observed result, independent disproving pass, confirmed / needs validation / rejected verdicts, calibrated security severity, coverage statement |
-| **AI review** | [coderabbit-review](.agents/skills/coderabbit-review/SKILL.md) | CodeRabbit CLI reviews in agent mode with the NDJSON outcome classified by a tested script (skipped, failed or truncated runs are never called clean), severities kept, every finding verified, at most three review runs per change set; pull request thread fixes with per-fix approval; a schema-validated `.coderabbit.yaml` carrying these rules (adapted from [coderabbitai/skills](https://github.com/coderabbitai/skills) and [coderabbitai/antigravity-plugin](https://github.com/coderabbitai/antigravity-plugin)) |
+| **AI review** | [coderabbit-review](.agents/skills/coderabbit-review/SKILL.md) | CodeRabbit CLI reviews in agent mode with the NDJSON outcome classified by a tested script (skipped, failed or truncated runs are never called clean), severities kept, every finding verified, at most three review runs per change set; pull request thread fixes with per-fix approval; a schema-validated `.coderabbit.yaml` carrying these rules (adapted from [coderabbitai/skills](https://github.com/coderabbitai/skills) and `coderabbitai/antigravity-plugin` (repository no longer reachable on 2026-12-23)) |
 | **Secure** | [security-hardening](.agents/skills/security-hardening/SKILL.md) | Threat modelling, OWASP ASVS 5.0, codebase vulnerability audits with sandboxed execution and an attack-class catalogue for 10 domains (adapted from Cloudflare's security-audit skill), secret rotation, SAST, dependency audits, container scanning, and SBOM generation |
 | **Secrets** | [secret-scanning](.agents/skills/secret-scanning/SKILL.md) | Layered secret scanning from [gitleaks](https://github.com/gitleaks/gitleaks) (offline, pre-commit and full history) and [TruffleHog](https://github.com/trufflesecurity/trufflehog) (live verification), GitHub [push protection](https://docs.github.com/en/code-security/concepts/secret-security/push-protection) and [Secret Protection](https://github.com/security/advanced-security/secret-protection) settings, a `.gitleaks.toml` extending the 222 built-in rules, pre-commit and CI examples with pinned, checksum-verified binaries (actionlint clean), a tested report merger that never prints a secret (5 tests), fingerprint-based false-positive handling and a revoke-first leaked-secret runbook |
 | **Inspect artifacts** | [reverse-engineering](.agents/skills/reverse-engineering/SKILL.md) | Authorized analysis of shipped builds, binaries, APK/IPA, Electron apps, crash dumps and samples, adapted from [morluto/rea](https://github.com/morluto/rea): a written scope with authority and allowed operations, static before runtime, a tested zero-dependency release-artifact auditor (secrets, keys, `.env`, source maps, databases, internal URLs; 7 tests), REA routes with standard-tool alternatives, an observed / inferred / unknown evidence ledger, and the EU Directive 2009/24/EC and 17 U.S.C. §1201 limits; DRM circumvention and copying protected code or design are refused |
@@ -104,6 +104,7 @@ Procedures covering software from inception to production operation:
 | **Anti-slop** | [anti-slop](.agents/skills/anti-slop/SKILL.md) | Filter for generic AI output (adapted from [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop)): no fabricated statistics, testimonials or data, every control verified to work, plain comments and prose, purpose required for decorative UI, WCAG 2.2 contrast, focus, reflow and touch-target figures checked at the source |
 | **Clean text** | [clean-user-facing-text](.agents/skills/clean-user-facing-text/SKILL.md) | Local zero-dependency Unicode hygiene and stylometric rewrite pass for reader-facing prose while preserving author voice and factual integrity |
 | **Provenance** | [remove-ai-marks](.agents/skills/remove-ai-marks/SKILL.md) | Multi-vendor AI provenance mark removal: invisible Unicode (Layer A), statistical rewrite (Layer B), and C2PA/EXIF/container metadata stripping across files |
+| **Learn** | [learning-coach](.agents/skills/learning-coach/SKILL.md) | Study plans, five-part lessons, graded SQL exercises (`check.test.mjs`, 13 tests), practice project ideas, hint-based review, and interview/career preparation |
 | **Any tool** | [technology-adoption](.agents/skills/technology-adoption/SKILL.md) | One procedure for any language, framework, library, platform or SaaS: exact version, official docs, live licence, security and end-of-life checks, idioms, toolchain integration; catalog of widely used tools with 177 registry-verified packages and 101 GitHub-verified projects |
 
 ### 2. Engineering Domain Skills (15 Skills)
@@ -220,6 +221,7 @@ Detailed architectural and procedural documentation is available in `docs/`, ind
 
 - [Architecture Guide](docs/ARCHITECTURE.md): Design rationale, context budget calculations, and model cognitive constraints.
 - [Domain Coverage Matrix](.agents/domain-coverage.md): Detailed mappings of technical roles and specialized sectors to skills.
+- [Learning Paths](docs/LEARNING-PATHS.md): What to learn for each role and technology, in which order, with official sources and a project that proves it.
 - [Engineering Concepts Index](.agents/engineering-concepts.md): SWEBOK V4.0a knowledge areas and named engineering concepts (design principles, architecture, distributed systems, resilience and chaos engineering, SRE, delivery, testing, security, data and AI, process) mapped to rules, skills and primary sources.
 - [Agent Operational Manual](docs/AGENT-OPERATIONAL-MANUAL.md): Step-by-step mapping of common engineering scenarios to specific rules and skills.
 - [Anti-Hallucination Playbook](docs/ANTI-HALLUCINATION-PLAYBOOK.md): Common AI hallucination failure modes and how the verification protocol catches them.

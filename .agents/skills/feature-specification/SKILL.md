@@ -12,6 +12,8 @@ Agents and humans both build the wrong thing fastest when "what" and "why" are s
 
 Keep the size proportional: a one-day change needs a few lines, not a document. Store the result where the project keeps such files (for example `docs/specs/<feature>.md`) or in the issue.
 
+For discovery and prioritisation, engineering management and developer relations, see [product and people roles](references/product-and-people-roles.md).
+
 ## 1. Specify: what and why (no technology yet)
 
 ```text

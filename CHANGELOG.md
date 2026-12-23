@@ -1,5 +1,31 @@
 # Changelog
 
+## 2.29.0: data stores, AI security, networking and learning paths (2026-12-23)
+
+The repository owner asked to fill the gaps that the public roadmaps on [roadmap.sh](https://roadmap.sh/) reveal. Its [licence](https://github.com/kamranahmedse/developer-roadmap) and Terms allow personal use and sharing the link, not republishing the content, so the method was observe, imitate, modify: its topic titles were compared with our own text to find what was missing, and every new page was then written from primary sources (official documentation, RFCs, OWASP, NIST and the original papers), read on 2026-12-23. No sentence, topic list, course, guide or project idea was copied.
+
+### Added
+
+- **Data**: `postgresql.md`, `sql-queries.md` (its examples were executed), `redis.md`, `search-engines.md`, `algorithms-and-complexity.md`, `authentication.md`, `http-caching.md`, `realtime-and-concurrency.md`, and `text-time-and-numbers.md` in `backend-engineering`; `dimensional-modelling.md` in `data-engineering`; `bi-and-dax.md` in `data-analysis`.
+- **Change**: `git-recovery.md` in `change-existing-code`.
+- **Skill `learning-coach`**: study plans, five-part lessons, course outlines, project ideas, career and interview preparation, and a graded SQL course (`assets/sql-course/check.test.mjs`, 13 tests).
+- **AI**: `ai-red-teaming.md` in `llm-applications` (own or authorised systems only, results as success rates); `llm-inference-optimisation.md` in `ml-inference-serving`.
+- **Infrastructure**: `networking-fundamentals.md` in `it-operations`; `edge-and-cloudflare.md` in `cloud-infrastructure`.
+- **People**: `product-and-people-roles.md` in `feature-specification` (product, engineering management, developer relations).
+- **[Learning paths](docs/LEARNING-PATHS.md)**: roles, languages and platforms with an order, official sources and a project that proves the skill.
+- `software-architecture`: distributed locks with fencing tokens, and why a "CP" or "AP" label does not describe a database.
+- **Validator**: `countProblems` fails when the README states a wrong number of skills or rules.
+
+### Fixed
+
+- `coderabbitai/antigravity-plugin` can no longer be reached on GitHub. The credit stays; the dead link was removed.
+- The README badges (30 skills, 9 rules), one README sentence (32 skills) and the PRD were out of date. There are 39 skills and 13 rules.
+
+### Not included
+
+- Separate guides for each language and framework: `technology-adoption` covers them, and the learning paths link the official ones.
+- Claims from pages that could not be read: Google re:Work, ACM Queue (SPACE), CHAOSS, the FTC endorsement guide and MITRE ATLAS.
+
 ## 2.28.0: connectors, mobile and motion references, and review practices (2026-11-05)
 
 The repository owner asked to add a further list of skills, connectors, services and design references (Apple Look and Apple Motion, UX laws, Perplexity, Firecrawl, PostHog, Composio, Graphify, Strix, Clerk, UploadThing, Upstash, Better Stack, GSAP, Lenis, React Bits and others), each to be relevant, accountable and audited. Every source was read as data in its own repository or documentation on 2026-11-05, its licence checked, and nothing was installed, run or registered. Versions were looked up in the npm and PyPI registries and cross-checked against the text. Where a page could not be read (Apple's JavaScript-rendered guidelines) no claim is made from it.
