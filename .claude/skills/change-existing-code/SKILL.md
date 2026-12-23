@@ -33,6 +33,8 @@ Most engineering work happens in code that already exists. The goal is to change
 - Keep public interfaces stable. To replace one, add the new interface, migrate callers, deprecate the old one with a clear message, and remove it in a later major version.
 - For large replacements, use the **strangler fig** approach: route a slice of traffic or calls to the new implementation, grow the slice, then remove the old code once the user agrees. Use a feature flag when the switch must be reversible at runtime.
 
+Lost work, a wrong commit, a conflict or a bad merge: [Git recovery](references/git-recovery.md), before trying anything else.
+
 ## 4. Upgrades and migrations
 
 ### Dependency or runtime upgrade

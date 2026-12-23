@@ -377,6 +377,35 @@ async function validateReadmeCounts(ruleFiles, skillNames) {
   for (const message of countProblems(await readFile(readmeFile, "utf8"), counts)) fail(readmeFile, message);
 }
 
+/** Pure check that another document links or names each reference file. `documents` maps a path to its text. */
+export function orphanReferences(documents) {
+  const found = new Set();
+  for (const [source, text] of documents) {
+    const directory = path.posix.dirname(source);
+    const skillRoot = source.replace(/(\/skills\/[^/]+)\/.*$/, "$1");
+    const links = [...text.matchAll(/\]\(([^)#\s]+\.md)(?:#[^)]*)?\)/g)].map(([, link]) => path.posix.join(directory, link));
+    const names = [...text.matchAll(/`(references\/[\w.-]+\.md)`/g)].map(([, name]) => path.posix.join(skillRoot, name));
+    for (const target of [...links, ...names]) if (target !== source) found.add(target);
+  }
+  return [...documents.keys()].filter((file) => file.includes("/references/") && !found.has(file));
+}
+
+async function validateReferenceLinks(skillNames) {
+  const documents = new Map();
+  for (const name of skillNames) {
+    const directory = path.join(SOURCE_SKILLS, name);
+    const references = path.join(directory, "references");
+    const names = existsSync(references) ? await readdir(references) : [];
+    const files = names.filter((file) => file.endsWith(".md")).map((file) => path.join(references, file));
+    for (const file of [path.join(directory, "SKILL.md"), ...files].filter((candidate) => existsSync(candidate))) {
+      documents.set(relative(file).split(path.sep).join("/"), await readFile(file, "utf8"));
+    }
+  }
+  for (const orphan of orphanReferences(documents)) {
+    fail(path.join(ROOT, orphan), "no skill or reference links this file, so no agent will find it");
+  }
+}
+
 /** Claude Code reads CLAUDE.md instead of AGENTS.md, so CLAUDE.md should import AGENTS.md and the always-on rules. */
 async function validateClaudeImports(alwaysOnFiles) {
   const claudeFile = path.join(ROOT, "CLAUDE.md");
@@ -476,6 +505,7 @@ async function main() {
   await validateAlwaysOnBudget(rules);
   await validateIndex(rules.ruleFiles, skillNames);
   await validateReadmeCounts(rules.ruleFiles, skillNames);
+  await validateReferenceLinks(skillNames);
   await validateClaudeImports(rules.alwaysOnFiles);
   await validateLinks(process.argv.includes("--all-markdown"));
   await validateLegacyFiles();

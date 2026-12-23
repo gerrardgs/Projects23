@@ -12,7 +12,9 @@ The paths, order and projects below are our own. For a second opinion on coverag
 4. Finish only when the "Proof" is true on a clean machine and you can explain each decision without notes.
 5. Write down what surprised you. That list is your next study plan.
 
-When an agent is the coach: ask what the learner has tried, give the next hint rather than the full solution, check understanding with a small variation, and never claim the learner knows something they have not shown.
+**Material to practise with**: [course outlines](../.agents/skills/learning-coach/references/course-outlines.md), [project ideas](../.agents/skills/learning-coach/references/project-ideas.md), a [SQL course](../.agents/skills/learning-coach/assets/sql-course/README.md) that checks your answers, and [career and interviews](../.agents/skills/learning-coach/references/career-and-interviews.md).
+
+When an agent is the coach: ask what the learner has tried, give the next hint rather than the full solution, check understanding with a small variation, and never claim the learner knows something they have not shown. The full method is the [learning-coach](../.agents/skills/learning-coach/SKILL.md) skill.
 
 ## Foundations, for every path
 

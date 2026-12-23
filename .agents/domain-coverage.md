@@ -34,7 +34,7 @@ No written specification can contain every fact of every field. Any language, fr
 | Engineering manager, product manager, developer relations | [product and people roles](skills/feature-specification/references/product-and-people-roles.md) | [feature-specification](skills/feature-specification/SKILL.md), [technical-documentation](skills/technical-documentation/SKILL.md) |
 | Tech lead, reviewer | [rigorous-code-audit](skills/rigorous-code-audit/SKILL.md) | Rule [08](rules/08-git-workflow.md), [change-existing-code](skills/change-existing-code/SKILL.md) |
 
-To learn a role or technology rather than deliver a task, use the [learning paths](../docs/LEARNING-PATHS.md).
+To learn a role or technology rather than deliver a task, use the [learning paths](https://github.com/gerrardgs/Projects23/blob/main/docs/LEARNING-PATHS.md) and the [learning-coach](skills/learning-coach/SKILL.md) skill.
 
 ## 2. Industry sectors
 
