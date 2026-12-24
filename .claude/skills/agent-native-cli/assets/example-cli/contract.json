@@ -1,0 +1,6 @@
+{
+  "command": ["node", "tool.mjs"],
+  "read": [["info", "--json"]],
+  "invalid": [["no-such-command"], ["set-title"], ["info", "--project", "missing.json"]],
+  "dryRun": [{ "args": ["set-title", "Changed", "--dry-run", "--json"], "unchanged": ["project.json"] }]
+}

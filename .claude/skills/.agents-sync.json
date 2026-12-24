@@ -3,6 +3,7 @@
   "source": ".agents/skills",
   "skills": [
     "agent-delivery-loop",
+    "agent-native-cli",
     "ai-agent-systems",
     "anti-slop",
     "api-integration",

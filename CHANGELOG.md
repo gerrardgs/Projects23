@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.30.0: command lines for agents (2026-12-24)
+
+The repository owner asked to add [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) (Apache-2.0, read at commit `34f5195`). Its method for making GUI software usable by agents was missing here, so it was adapted in our own words. Nothing from it is installed, run or copied.
+
+### Added
+
+- **Skill `agent-native-cli`**: choosing between a CLI, an MCP server and an API; using the real application; the output contract; shared state; safety; six kinds of test.
+- **`check-cli.mjs`**: runs the safe commands in a contract file and reports unclean JSON, silent failures, dry runs that write, and commands that hang. With an example tool (10 tests, including 12 writers at once).
+- **CLI-Anything review** (`references/cli-anything.md`): what was adopted, what was changed and why, and how to vet a single harness.
+
+### Changed
+
+- `ai-agent-systems`, its MCP servers reference and the indexes lead to the new skill.
+
+### Not included
+
+- `cli-hub`, the plugin, the online catalogue and the bulk "matrices": usage data is sent by default, install commands come from a downloaded list and are mostly not pinned, and the catalogue changes by itself.
+
 ## 2.29.1: connecting the guides, courses and project ideas (2026-12-23)
 
 The previous release added guides and the `learning-coach` skill, but not every file was connected.

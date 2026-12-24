@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Format: Agent Skills](https://img.shields.io/badge/Format-Agent%20Skills-blue.svg)](https://agentskills.io/specification)
 [![Validate](https://github.com/gerrardgs/Projects23/actions/workflows/validate.yml/badge.svg)](https://github.com/gerrardgs/Projects23/actions/workflows/validate.yml)
-[![Skills: 39](https://img.shields.io/badge/Skills-39%20Verified-success.svg)](.agents/skills/)
+[![Skills: 40](https://img.shields.io/badge/Skills-40%20Verified-success.svg)](.agents/skills/)
 [![Rules: 13](https://img.shields.io/badge/Rules-13%20Core-blueviolet.svg)](.agents/rules/)
 
 A universal, production-ready AI agent coding framework and standard (formerly named UCNA-Spec, the Universal Clean Native Agent Specification) designed to make AI coding models work with the discipline of senior staff software engineers. It reduces erratic, bloated code and hallucinated APIs by enforcing standard-library-first design, strict verification protocols, and clean architectural boundaries across the entire software development lifecycle and 15 technical domains, and gives agents a verified procedure and a live lookup tool for adopting any other technology.
@@ -24,7 +24,7 @@ Most AI coding assistants struggle with long-term code quality: they invent non-
 4. **Existing Code Is Preserved**: Agents never delete, overwrite, rewrite or disable existing code on their own. They stop, propose the change with its reason, dependants, alternatives and undo path, and wait for the user's decision ([AGENTS.md](AGENTS.md) non-negotiable 9, [rule 09](.agents/rules/09-clean-execution.md) section 2).
 5. **Think Before Changing**: Before new code, a bug fix or a change, agents state their assumptions, present competing readings, name what is unclear and push back when a simpler or safer path exists; every changed line traces to the request, and tasks become checkable goals ("a test reproduces the bug, then passes"). When evidence contradicts them, they correct their reasoning instead of stacking patches ([rule 01](.agents/rules/01-core-principles.md) section 8, adapted from the [Karpathy-inspired guidelines](https://github.com/multica-ai/andrej-karpathy-skills)).
 6. **Plan First, Validate Objectively**: Agents present an implementation plan (goal, measurable success criteria, steps with checks, risks and undo, pre-mortem blind spots, failure hypotheses, sources) and act only after the user approves it; facts a decision rests on are cross-checked against two independent pieces of evidence, and success is judged by tools and tests ([AGENTS.md](AGENTS.md) non-negotiable 12, [rule 09](.agents/rules/09-clean-execution.md) section 1, [rule 03](.agents/rules/03-verification.md) section 6).
-7. **Complete Lifecycle and Domain Mastery**: 39 modular skills that guide agents through every phase of software development, from specification and architecture to chaos engineering, and across complex domains like ML, distributed systems, and real-time AI. An [engineering concepts index](.agents/engineering-concepts.md) maps all 18 SWEBOK V4.0a knowledge areas and the named concepts engineers use daily to the rules and skills that apply them.
+7. **Complete Lifecycle and Domain Mastery**: 40 modular skills that guide agents through every phase of software development, from specification and architecture to chaos engineering, and across complex domains like ML, distributed systems, and real-time AI. An [engineering concepts index](.agents/engineering-concepts.md) maps all 18 SWEBOK V4.0a knowledge areas and the named concepts engineers use daily to the rules and skills that apply them.
 
 ---
 
@@ -42,8 +42,8 @@ Projects 23 Architecture
        v (links to)                                      v (links to)
   +-----------------------------------+             +-----------------------------------+
   | Rules (.agents/rules/)            |             | Skills (.agents/skills/)          |
-  | 13 normative rules:               |             | 39 on-demand step-by-step guides: |
-  | - 5 Always-On (core, clean code,  |             | - 24 Software Lifecycle Skills    |
+  | 13 normative rules:               |             | 40 on-demand step-by-step guides: |
+  | - 5 Always-On (core, clean code,  |             | - 25 Software Lifecycle Skills    |
   |   verification, security, clean   |             |                                   |
   |   execution)                      |             | - 15 Mission-Critical Domains     |
   | - 8 On-Demand (dependencies,      |             |                                   |
@@ -66,7 +66,7 @@ Projects 23 Architecture
 | :--- | :--- | :--- | :--- |
 | **Core** | [`AGENTS.md`](AGENTS.md) | Always | Priorities, non-negotiables, workflow, rules index and a pointer to the skills index ([`.agents/SKILLS.md`](.agents/SKILLS.md)), operating conditions, definition of done (about 124 lines) |
 | **Rules** | [`.agents/rules/`](.agents/rules/) | Always (5) or when relevant (8) | Principles, clean code, verification, security, clean execution, dependencies, error handling, testing, Git workflow, text hygiene and provenance, agentic delivery and AI review, reverse engineering, secret scanning |
-| **Skills** | [`.agents/skills/`](.agents/skills/) | When task matches | 39 step-by-step procedures (24 lifecycle, 15 domain) with verified templates and references |
+| **Skills** | [`.agents/skills/`](.agents/skills/) | When task matches | 40 step-by-step procedures (25 lifecycle, 15 domain) with verified templates and references |
 | **Adapters** | `CLAUDE.md`, `GEMINI.md`, `.gemini/settings.json`, `.github/copilot-instructions.md`, `.aider.conf.yml` | Per tool | Standard loaders connecting each tool to the single core |
 | **Mirror** | `.claude/skills/` | Generated | Automated copy of skills for Claude Code and Cline; kept in sync via script |
 | **Tooling** | [`scripts/`](scripts/) | You, agents or CI | Installer, mirror sync and validator, and `tech-lookup.mjs` (live versions, licences, deprecations, end-of-life dates and security scores from 12 registries and data sources) |
@@ -76,7 +76,7 @@ Projects 23 Architecture
 
 ## Skills Catalog
 
-### 1. Software Lifecycle Skills (24 Skills)
+### 1. Software Lifecycle Skills (25 Skills)
 
 Procedures covering software from inception to production operation:
 
@@ -86,6 +86,7 @@ Procedures covering software from inception to production operation:
 | **Design** | [software-architecture](.agents/skills/software-architecture/SKILL.md) | ISO/IEC 25010 quality attributes, architecture styles (modular monolith first), domain-driven design, CAP/PACELC, idempotency, outbox and sagas, resilience patterns (circuit breaker, bulkhead, load shedding, static stability, cells), ADRs, C4, fitness functions; deep modules (deletion test, seams, design it twice), a `GLOSSARY.md` for the domain language, codebase surveys for deepening opportunities |
 | **Start** | [project-bootstrap](.agents/skills/project-bootstrap/SKILL.md) | Toolchains for 14 language and tool families, verified VS Code extension IDs, `.editorconfig`, `.gitattributes`, pre-commit secret scanning, README and ADR templates |
 | **Build** | [native-from-scratch](.agents/skills/native-from-scratch/SKILL.md) | Standard-library-first architecture; runnable Node.js (TypeScript) and Python services with unit tests, lockfiles, and container configs |
+| **Make operable** | [agent-native-cli](.agents/skills/agent-native-cli/SKILL.md) | Command lines that agents can rely on, including around GUI software: CLI, MCP or API, the real application as engine, JSON and exit codes, dry runs, locking, proof of output; a tested contract checker and example (10 tests); method adapted from [CLI-Anything](https://github.com/HKUDS/CLI-Anything) (Apache-2.0) |
 | **Change** | [change-existing-code](.agents/skills/change-existing-code/SKILL.md) | Characterization tests, small verified steps, dependency upgrades, automated codemods, and strangler fig migrations |
 | **Test** | [test-engineering](.agents/skills/test-engineering/SKILL.md) | Test pyramid, determinism, property-based testing, fuzz testing, mutation testing, and language-specific tooling; agreed seams, vertical slices, no tautological or implementation-coupled tests |
 | **Debug** | [systematic-debugging](.agents/skills/systematic-debugging/SKILL.md) | Root cause isolation, `git bisect` recipes, profilers, memory leak detection, and production incident response; a red-capable, deterministic, fast feedback loop before any hypothesis, three to five ranked falsifiable hypotheses, tagged debug logs |

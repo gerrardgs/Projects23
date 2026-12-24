@@ -21,6 +21,7 @@ The repository has two kinds of product: the specification (Markdown) and runnab
 | API integration kit | `.../api-integration/assets/python-integration-kit/test_integration_kit.py` (18) | `unittest` |
 | Chaos experiment kit | `.../chaos-engineering/assets/chaos-experiment-kit/test_chaos_kit.py` (22) | `unittest` |
 | MCP Toolbox example (real server over MCP stdio) | `.../ai-agent-systems/assets/mcp-toolbox-sqlite/test_toolbox_smoke.py` (5) | `unittest` with the pinned Toolbox binary |
+| Agent CLI contract checker and example tool (parallel writers) | `.../agent-native-cli/assets/check-cli.test.mjs` (10) | `node --test` |
 | Specification | every `.md` file | `scripts/agents-sync.mjs --check --all-markdown`, PyYAML cross-check |
 | Documentation of this repository | `docs/` | `check-docs.mjs docs` |
 | Installer | `scripts/install.sh` | two end-to-end steps in the `spec` CI job (no overwrite of existing files; a fresh install validates) |

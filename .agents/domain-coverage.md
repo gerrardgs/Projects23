@@ -50,6 +50,7 @@ Every domain moves through the same phases. Load the lifecycle skill for the pha
 | Design the system | [software-architecture](skills/software-architecture/SKILL.md) |
 | Set up a repository | [project-bootstrap](skills/project-bootstrap/SKILL.md) (toolchains for 14 language and tool families) |
 | Build something new | [native-from-scratch](skills/native-from-scratch/SKILL.md) |
+| Give agents or scripts a command line, including around GUI software | [agent-native-cli](skills/agent-native-cli/SKILL.md) |
 | Change existing code | [change-existing-code](skills/change-existing-code/SKILL.md) |
 | Test | [test-engineering](skills/test-engineering/SKILL.md), [quality-assurance](skills/quality-assurance/SKILL.md) |
 | Debug, profile, incidents | [systematic-debugging](skills/systematic-debugging/SKILL.md) |

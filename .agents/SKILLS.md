@@ -45,6 +45,7 @@ Every skill in this specification, with when to use it. Tools that support Agent
 | GenAI | [llm-applications](skills/llm-applications/SKILL.md) | LLM features: prompts, structured output, evals, guardrails |
 | RAG | [rag-systems](skills/rag-systems/SKILL.md) | Retrieval over documents, vector search, grounded answers |
 | Agents | [ai-agent-systems](skills/ai-agent-systems/SKILL.md) | Tool-using agents, MCP servers, multi-agent systems |
+| Agent CLIs | [agent-native-cli](skills/agent-native-cli/SKILL.md) | Command-line tools for agents, wrapping GUI or desktop software, a contract checker, judging ready-made harnesses |
 | Vision | [computer-vision](skills/computer-vision/SKILL.md) | Images, video, detection, segmentation, OCR, edge vision |
 | Real-time AI | [ml-inference-serving](skills/ml-inference-serving/SKILL.md) | Model serving, low latency, streaming, GPUs, edge inference |
 | Cloud / SRE | [cloud-infrastructure](skills/cloud-infrastructure/SKILL.md) | IaC, Kubernetes, IAM, networking, SLOs, DR, cost |

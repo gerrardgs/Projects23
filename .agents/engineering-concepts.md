@@ -139,6 +139,7 @@ No finite document can hold every concept ever named. This index is therefore an
 | Experiment design, statistical testing | [data-analysis](skills/data-analysis/SKILL.md) | |
 | MLOps, reproducibility, drift monitoring, model cards | [machine-learning](skills/machine-learning/SKILL.md), [ml-inference-serving](skills/ml-inference-serving/SKILL.md) | [ml-ops.org](https://ml-ops.org/), [Model cards](https://modelcards.withgoogle.com/) |
 | Model Context Protocol: building servers, and finding, vetting and configuring existing ones | [ai-agent-systems](skills/ai-agent-systems/SKILL.md) and its [MCP servers reference](skills/ai-agent-systems/references/mcp-servers.md), rules [04](rules/04-dependencies.md) and [06](rules/06-security.md) | [MCP security best practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices), [MCP Registry](https://registry.modelcontextprotocol.io/) |
+| Agent-usable command lines: output contract, exit codes, dry runs, locking around read-change-write, the rendering gap | [agent-native-cli](skills/agent-native-cli/SKILL.md) |
 | LLM evaluation, retrieval grounding, agent guardrails, AI risk management | [llm-applications](skills/llm-applications/SKILL.md), [rag-systems](skills/rag-systems/SKILL.md), [ai-agent-systems](skills/ai-agent-systems/SKILL.md) | [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) |
 
 ### People, process and sustainability

@@ -31,6 +31,7 @@ Builds on [llm-applications](../llm-applications/SKILL.md). Sources checked on 2
   - clients guard against SSRF when following URLs supplied by a server;
   - local servers run sandboxed, and only after the user approves the exact command.
 - To connect existing MCP servers (from the [official registry](https://registry.modelcontextprotocol.io/), vendors, or community lists such as punkpeye/awesome-mcp-servers and wong2/awesome-mcp-servers), follow the [MCP servers reference](references/mcp-servers.md): a list entry is not a review, so vet, pin, contain and configure each one per client.
+- When the tool an agent needs is a desktop application or a local program, a command line is often simpler than a server: [agent-native-cli](../agent-native-cli/SKILL.md) helps choose, and holds the output contract.
 - Give agents database access through fixed, parameterized tools, never free-form SQL against production: [MCP Toolbox for Databases](https://github.com/googleapis/mcp-toolbox) does this, and [assets/mcp-toolbox-sqlite](assets/mcp-toolbox-sqlite/) is a tested read-only example with an end-to-end MCP test.
 
 ## 3. Permissions and human control (excessive agency, OWASP LLM06:2025)
